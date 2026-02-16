@@ -1,17 +1,20 @@
+import { useTheme } from "@/hooks";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { Platform } from "react-native";
 
 export default function TabsLayout() {
+	const { colors } = useTheme();
+
 	return (
 		<Tabs
 			screenOptions={{
-				tabBarActiveTintColor: "#2563eb",
-				tabBarInactiveTintColor: "#666",
+				tabBarActiveTintColor: colors.primary,
+				tabBarInactiveTintColor: colors.text,
 				tabBarStyle: {
-					backgroundColor: "#1e293b",
+					backgroundColor: colors.surface,
 					borderTopWidth: 1,
-					borderTopColor: "rgba(0, 0, 0, 0.1)",
+					borderTopColor: colors.border,
 					height:
 						Platform.OS === "ios"
 							? 70
