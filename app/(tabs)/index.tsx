@@ -1,44 +1,24 @@
-import { api } from "@/convex/_generated/api";
-import { useMutation, useQuery } from "convex/react";
-import { FlatList, Text, TouchableOpacity, View } from "react-native";
+import { Header } from "@/components";
+import { useTheme } from "@/hooks";
+import { createHomeStyles } from "@/styles/home.styles";
+import { LinearGradient } from "expo-linear-gradient";
+import { Text, TouchableOpacity } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
-	const todos = useQuery(api.todos.getTodos);
+  const { colors, toggleDarkMode } = useTheme();
 
-	const addTodo = useMutation(api.todos.addTodos);
-	const clearAllTodos = useMutation(api.todos.deleteAllTodos);
-	return (
-		<View
-			style={{
-				flex: 1,
-				justifyContent: "center",
-				alignItems: "center",
-			}}
-		>
-			<Text>Edit app/index.tsx to edit this screen.</Text>
+  const styles = createHomeStyles(colors);
 
-			<TouchableOpacity
-				onPress={() =>
-					void addTodo({ text: "Test todo" })
-				}
-			>
-				<Text>Add a new todo</Text>
-			</TouchableOpacity>
-			<TouchableOpacity onPress={() => void clearAllTodos()}>
-				<Text>Clear all</Text>
-			</TouchableOpacity>
+  return (
+    <LinearGradient colors={colors.gradients.background} style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
+        <Header />
 
-			<FlatList
-				data={todos ?? []}
-				keyExtractor={(item) => item._id.toString()}
-				renderItem={({ item }) => {
-					return (
-						<View>
-							<Text>{item.text}</Text>
-						</View>
-					);
-				}}
-			/>
-		</View>
-	);
+        <TouchableOpacity onPress={toggleDarkMode} accessibilityRole="button" accessibilityLabel="Toggle dark mode">
+          <Text>Toggle mode</Text>
+        </TouchableOpacity>
+      </SafeAreaView>
+    </LinearGradient>
+  );
 }
