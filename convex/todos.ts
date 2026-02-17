@@ -19,7 +19,7 @@ export const addTodos = mutation({
   },
 });
 
-export const toggleTodos = mutation({
+export const toggleTodo = mutation({
   args: { id: v.id("todos") },
   handler: async (ctx, args) => {
     const todo = await ctx.db.get(args.id);

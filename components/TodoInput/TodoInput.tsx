@@ -3,14 +3,14 @@ import { useTheme } from "@/hooks";
 import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "convex/react";
 import { LinearGradient } from "expo-linear-gradient";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Alert, Keyboard, TextInput, TouchableOpacity, View } from "react-native";
 import { createTodoInputStyles } from "./TodoInput.styles";
 
 export const TodoInput = () => {
   const { colors } = useTheme();
 
-  const styles = createTodoInputStyles(colors);
+  const styles = useMemo(() => createTodoInputStyles(colors), [colors]);
 
   const [newTodo, setNewTodo] = useState("");
   const addTodo = useMutation(api.todos.addTodos);

@@ -3,12 +3,13 @@ import { useTheme } from "@/hooks";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "convex/react";
 import { LinearGradient } from "expo-linear-gradient";
+import { useMemo } from "react";
 import { Text, View } from "react-native";
 import { createHeaderStyles } from "./Header.styles";
 
 export const Header = () => {
   const { colors } = useTheme();
-  const styles = createHeaderStyles(colors);
+  const styles = useMemo(() => createHeaderStyles(colors), [colors]);
 
   const todos = useQuery(api.todos.getTodos);
 
