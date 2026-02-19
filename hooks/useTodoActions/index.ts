@@ -7,6 +7,7 @@ import { Alert } from "react-native";
 export function useTodoActions() {
   const [editingId, setEditingId] = useState<TodoItem["_id"] | null>(null);
   const [editingText, setEditingText] = useState("");
+  const [isSubmittingEdit, setIsSubmittingEdit] = useState(false);
 
   const todos = useQuery(api.todos.getTodos);
   const toggleTodo = useMutation(api.todos.toggleTodo);
@@ -66,14 +67,19 @@ export function useTodoActions() {
       handleCancelEditing();
       return;
     }
+    if (isSubmittingEdit) return;
+
+    setIsSubmittingEdit(true);
     try {
       await updateTodo({ id: editingId, text: trimmed });
       handleCancelEditing();
     } catch (error) {
       console.error("Failed to update todo:", error);
       Alert.alert("Error", "Failed to update todo");
+    } finally {
+      setIsSubmittingEdit(false);
     }
-  }, [editingId, editingText, updateTodo, handleCancelEditing]);
+  }, [editingId, editingText, updateTodo, handleCancelEditing, isSubmittingEdit]);
 
   return {
     todos: todos ?? [],
@@ -81,6 +87,7 @@ export function useTodoActions() {
     editingId,
     editingText,
     setEditingText,
+    isSubmittingEdit,
     handleToggleTodo,
     handleDeleteTodo,
     handleEditTodo,

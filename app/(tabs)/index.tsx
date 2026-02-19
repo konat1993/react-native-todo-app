@@ -17,6 +17,7 @@ export default function Index() {
     editingId,
     editingText,
     setEditingText,
+    isSubmittingEdit,
     handleToggleTodo,
     handleDeleteTodo,
     handleEditTodo,
@@ -30,6 +31,7 @@ export default function Index() {
         item={item}
         isEditing={editingId === item._id}
         editingText={editingText}
+        isSubmittingEdit={isSubmittingEdit}
         onEditingTextChange={setEditingText}
         onToggle={handleToggleTodo}
         onEdit={handleEditTodo}
@@ -41,6 +43,7 @@ export default function Index() {
     [
       editingId,
       editingText,
+      isSubmittingEdit,
       setEditingText,
       handleToggleTodo,
       handleDeleteTodo,

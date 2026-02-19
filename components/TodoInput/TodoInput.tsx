@@ -13,12 +13,14 @@ export const TodoInput = () => {
   const styles = useMemo(() => createTodoInputStyles(colors), [colors]);
 
   const [newTodo, setNewTodo] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const addTodo = useMutation(api.todos.addTodos);
 
   const handleAddTodo = async () => {
     const trimmed = newTodo.trim();
-    if (!trimmed) return;
+    if (!trimmed || isSubmitting) return;
 
+    setIsSubmitting(true);
     try {
       await addTodo({ text: trimmed });
       setNewTodo("");
@@ -27,6 +29,8 @@ export const TodoInput = () => {
       console.error("Failed to add todo:", error);
       const message = error instanceof Error ? error.message : "Failed to add todo";
       Alert.alert("Error", message);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -46,11 +50,11 @@ export const TodoInput = () => {
           activeOpacity={0.8}
           accessibilityRole="button"
           accessibilityLabel="Add todo"
-          disabled={!newTodo.trim()}
+          disabled={!newTodo.trim() || isSubmitting}
         >
           <LinearGradient
-            colors={newTodo.trim() ? colors.gradients.primary : colors.gradients.muted}
-            style={[styles.addButton, !newTodo.trim() && styles.addButtonDisabled]}
+            colors={newTodo.trim() && !isSubmitting ? colors.gradients.primary : colors.gradients.muted}
+            style={[styles.addButton, (!newTodo.trim() || isSubmitting) && styles.addButtonDisabled]}
           >
             <Ionicons name="add" size={24} color="#fff" />
           </LinearGradient>

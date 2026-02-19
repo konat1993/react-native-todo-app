@@ -10,6 +10,7 @@ export function TodoItem({
   item,
   isEditing,
   editingText,
+  isSubmittingEdit,
   onEditingTextChange,
   onToggle,
   onEdit,
@@ -49,7 +50,7 @@ export function TodoItem({
                 ionIconName="checkmark"
                 bgStyle={styles.editButton}
                 textStyle={styles.actionButtonText}
-                disabled={!editingText.trim()}
+                disabled={!editingText.trim() || isSubmittingEdit}
                 accessibilityLabel="Save edit"
               />
               <EditAction
