@@ -5,7 +5,6 @@ import type { TodoItem as TodoItemType } from "@/types";
 import { LinearGradient } from "expo-linear-gradient";
 import { useCallback, useMemo } from "react";
 import { FlatList, Platform } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
   const { colors } = useTheme();
@@ -61,19 +60,17 @@ export default function Index() {
 
   return (
     <LinearGradient colors={colors.gradients.background} style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <Header />
-        <TodoInput />
-        <FlatList
-          data={todos}
-          keyExtractor={(item) => item._id}
-          renderItem={renderTodoItem}
-          style={styles.todoList}
-          contentContainerStyle={styles.todoListContent}
-          ListEmptyComponent={listEmptyComponent}
-          showsVerticalScrollIndicator={Platform.OS !== "web"}
-        />
-      </SafeAreaView>
+      <Header />
+      <TodoInput />
+      <FlatList
+        data={todos}
+        keyExtractor={(item) => item._id}
+        renderItem={renderTodoItem}
+        style={styles.todoList}
+        contentContainerStyle={styles.todoListContent}
+        ListEmptyComponent={listEmptyComponent}
+        showsVerticalScrollIndicator={Platform.OS !== "web"}
+      />
     </LinearGradient>
   );
 }

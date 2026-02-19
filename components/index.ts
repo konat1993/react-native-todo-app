@@ -1,3 +1,4 @@
+export * from "./DangerZone";
 export * from "./EmptyState";
 export * from "./Header";
 export * from "./LoadingSpinner";

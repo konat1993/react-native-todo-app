@@ -6,9 +6,6 @@ export const createHomeStyles = (_colors: ColorScheme) =>
     container: {
       flex: 1,
     },
-    safeArea: {
-      flex: 1,
-    },
     todoList: {
       flex: 1,
     },
