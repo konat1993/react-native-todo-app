@@ -1,16 +1,19 @@
 import { useTheme } from "@/hooks";
+import { ColorScheme } from "@/hooks/useTheme";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+import { useMemo } from "react";
 import { Platform, StatusBar, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function TabsLayout() {
   const { colors } = useTheme();
+  const styles = useMemo(() => createTabsLayoutStyles(colors), [colors]);
 
   return (
     <>
       <StatusBar barStyle={colors.statusBarStyle} />
-      <SafeAreaView style={styles.safeArea} edges={["top"]}>
+      <SafeAreaView style={[styles.safeArea]} edges={["top"]}>
         <Tabs
           screenOptions={{
             tabBarActiveTintColor: colors.primary,
@@ -53,6 +56,10 @@ export default function TabsLayout() {
   );
 }
 
-const styles = StyleSheet.create({
-  safeArea: { flex: 1 },
-});
+const createTabsLayoutStyles = (colors: ColorScheme) =>
+  StyleSheet.create({
+    safeArea: {
+      flex: 1,
+      backgroundColor: colors.surface,
+    },
+  });
