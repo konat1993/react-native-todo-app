@@ -1,7 +1,7 @@
 import { ColorScheme } from "@/hooks/useTheme";
 import { StyleSheet } from "react-native";
 
-export const createHomeStyles = (colors: ColorScheme) =>
+export const createHomeStyles = (_colors: ColorScheme) =>
   StyleSheet.create({
     container: {
       flex: 1,
